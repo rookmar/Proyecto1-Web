@@ -1,0 +1,6 @@
+@DashboardNBA_HostAddress = http://localhost:5110
+
+GET {{DashboardNBA_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

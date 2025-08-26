@@ -1,0 +1,34 @@
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-docker
+    environment:
+      SA_PASSWORD: "TuPass123!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+
+  backend:
+    build:
+      context: ./DashboardNBA
+      dockerfile: Dockerfile
+    container_name: DashboardNBA
+    ports:
+      - "5110:5110"
+    depends_on:
+      - sqlserver
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=localhost\\SQLEXPRESS;Database=DashboardNBA;Trusted_Connection=True;TrustServerCertificate=True;"
+
+  frontend:
+    build:
+      context: ./marcador-basket
+      dockerfile: Dockerfile
+    container_name: marcador-basket
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+    stdin_open: true
+    tty: true
